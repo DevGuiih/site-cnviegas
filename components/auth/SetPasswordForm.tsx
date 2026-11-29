@@ -74,7 +74,7 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
 
       // 3. Trigger success
       onSuccess();
-    } catch (err) {
+    } catch {
       setError('Ocorreu um erro ao salvar sua nova senha. Verifique sua conexão e tente novamente.');
     } finally {
       setLoading(false);
@@ -82,15 +82,15 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#1A1917]">
       <div className="text-center space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 mx-auto flex items-center justify-center">
-          <Sparkles className="w-6 h-6 text-amber-600" />
+        <div className="w-12 h-12 rounded-2xl bg-[#D29F96]/40 text-[#9B2915] mx-auto flex items-center justify-center">
+          <Sparkles className="w-6 h-6 text-[#9B2915]" />
         </div>
-        <h3 className="text-xl font-black text-black dark:text-white">
+        <h3 className="text-xl font-extrabold text-[#524F4A]">
           Definição de Senha Obrigatória
         </h3>
-        <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+        <p className="text-xs text-[#524F4A] max-w-sm mx-auto">
           Este é o seu primeiro acesso à Biblioteca Coletivo Negro Viegas D&apos;Abreu.
           Crie sua senha pessoal e segura para os próximos acessos.
         </p>
@@ -99,27 +99,27 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
       {error && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300 flex items-start gap-2"
+          className="p-3.5 rounded-[10px] bg-[#9B2915]/10 border border-[#9B2915] text-xs text-[#9B2915] flex items-start gap-2"
         >
-          <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-4 h-4 text-[#9B2915] shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Email read-only badge */}
-        <div className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs flex items-center justify-between">
-          <span className="text-zinc-500">Usuário associado:</span>
-          <span className="font-bold text-black dark:text-white font-mono">{email}</span>
+        <div className="p-2.5 rounded-[10px] bg-[#F4F0E8] border border-[#ACA69B] text-xs flex items-center justify-between">
+          <span className="text-[#524F4A]">Usuário associado:</span>
+          <span className="font-bold text-[#1A1917] font-mono">{email}</span>
         </div>
 
         {/* New Password */}
         <div className="space-y-1">
-          <label className="block text-xs font-bold text-black dark:text-white">
+          <label className="block text-xs font-bold text-[#524F4A]">
             Nova Senha Pessoal *
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#524F4A]" />
             <input
               type={showPassword ? 'text' : 'password'}
               value={password}
@@ -129,12 +129,12 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
               }}
               placeholder="Digite sua senha forte..."
               required
-              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm text-black dark:text-white focus:outline-hidden focus:ring-2 focus:ring-red-900"
+              className="w-full pl-10 pr-10 py-2.5 rounded-[10px] border border-[#ACA69B] bg-white text-sm text-[#1A1917] placeholder:text-[#AFAFAF] focus:outline-none focus:border-[#9B2915]"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#524F4A] hover:text-[#1A1917] cursor-pointer"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -143,15 +143,15 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
 
         {/* Password Strength Meter */}
         {password.length > 0 && (
-          <div className="space-y-2 p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+          <div className="space-y-2 p-3.5 rounded-[10px] bg-[#F4F0E8] border border-[#ACA69B]">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-zinc-500 font-medium">Força da Senha:</span>
-              <span className={`font-bold ${strength.score >= 4 ? 'text-emerald-600' : 'text-zinc-700 dark:text-zinc-300'}`}>
+              <span className="text-[#524F4A] font-medium">Força da Senha:</span>
+              <span className={`font-bold ${strength.score >= 4 ? 'text-[#9B2915]' : 'text-[#524F4A]'}`}>
                 {strengthMeta.label}
               </span>
             </div>
-            
-            <div className="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+
+            <div className="w-full h-2 rounded-full bg-[#C8C1B4] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${strengthMeta.color}`}
                 style={{ width: `${strengthMeta.percentage}%` }}
@@ -160,25 +160,25 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
 
             {/* Checklist of security requirements */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 text-[11px]">
-              <div className={`flex items-center gap-1.5 ${strength.hasMinLength ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-zinc-400'}`}>
+              <div className={`flex items-center gap-1.5 ${strength.hasMinLength ? 'text-[#9B2915] font-semibold' : 'text-[#524F4A]'}`}>
                 {strength.hasMinLength ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
                 <span>Mínimo 8 caracteres</span>
               </div>
-              <div className={`flex items-center gap-1.5 ${strength.hasUppercase ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-zinc-400'}`}>
+              <div className={`flex items-center gap-1.5 ${strength.hasUppercase ? 'text-[#9B2915] font-semibold' : 'text-[#524F4A]'}`}>
                 {strength.hasUppercase ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
                 <span>Letra maiúscula (A-Z)</span>
               </div>
-              <div className={`flex items-center gap-1.5 ${strength.hasLowercase ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-zinc-400'}`}>
+              <div className={`flex items-center gap-1.5 ${strength.hasLowercase ? 'text-[#9B2915] font-semibold' : 'text-[#524F4A]'}`}>
                 {strength.hasLowercase ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
                 <span>Letra minúscula (a-z)</span>
               </div>
-              <div className={`flex items-center gap-1.5 ${strength.hasNumber ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-zinc-400'}`}>
+              <div className={`flex items-center gap-1.5 ${strength.hasNumber ? 'text-[#9B2915] font-semibold' : 'text-[#524F4A]'}`}>
                 {strength.hasNumber ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
                 <span>Pelo menos 1 número (0-9)</span>
               </div>
-              <div className={`flex items-center gap-1.5 sm:col-span-2 ${strength.hasSpecialChar ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-zinc-400'}`}>
+              <div className={`flex items-center gap-1.5 sm:col-span-2 ${strength.hasSpecialChar ? 'text-[#9B2915] font-semibold' : 'text-[#524F4A]'}`}>
                 {strength.hasSpecialChar ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
-                <span>Caractere especial (!@#$%^&*...)</span>
+                <span>Caractere especial (!@#$%^&amp;*...)</span>
               </div>
             </div>
           </div>
@@ -186,11 +186,11 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
 
         {/* Confirm Password */}
         <div className="space-y-1">
-          <label className="block text-xs font-bold text-black dark:text-white">
+          <label className="block text-xs font-bold text-[#524F4A]">
             Confirmar Nova Senha *
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#524F4A]" />
             <input
               type={showConfirmPassword ? 'text' : 'password'}
               value={confirmPassword}
@@ -200,36 +200,36 @@ export function SetPasswordForm({ email, onSuccess }: SetPasswordFormProps) {
               }}
               placeholder="Digite a senha novamente..."
               required
-              className={`w-full pl-10 pr-10 py-2.5 rounded-xl border ${
+              className={`w-full pl-10 pr-10 py-2.5 rounded-[10px] border ${
                 confirmPassword.length > 0 && !strength.passwordsMatch
-                  ? 'border-red-500 ring-1 ring-red-500'
-                  : 'border-zinc-300 dark:border-zinc-700'
-              } bg-white dark:bg-zinc-900 text-sm text-black dark:text-white focus:outline-hidden focus:ring-2 focus:ring-red-900`}
+                  ? 'border-[#9B2915]'
+                  : 'border-[#ACA69B]'
+              } bg-white text-sm text-[#1A1917] placeholder:text-[#AFAFAF] focus:outline-none focus:border-[#9B2915]`}
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#524F4A] hover:text-[#1A1917] cursor-pointer"
             >
               {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
           {confirmPassword.length > 0 && !strength.passwordsMatch && (
-            <p className="text-[11px] text-red-600 mt-1">As senhas não coincidem.</p>
+            <p className="text-[11px] text-[#9B2915] font-semibold mt-1">As senhas não coincidem.</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={loading || !strength.isValid}
-          className="w-full py-3 rounded-xl bg-red-900 hover:bg-red-800 text-white text-sm font-bold shadow-md shadow-red-950/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-101"
+          className="w-full py-3 rounded-[10px] bg-[#D29F96] hover:bg-[#C98B81] active:bg-[#BE7467] text-black text-sm font-bold shadow-coletivo-btn transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ShieldCheck className="w-4 h-4" />
           {loading ? 'Salvando Senha...' : 'Criar Senha e Acessar Biblioteca'}
         </button>
 
-        <p className="text-[11px] text-zinc-400 text-center leading-tight">
-          🔒 Esta etapa é obrigatória para assegurar seu registro na biblioteca comunitária.
+        <p className="text-[11px] text-[#524F4A] text-center leading-tight">
+          Esta etapa é obrigatória para assegurar seu registro na biblioteca comunitária.
         </p>
       </form>
     </div>

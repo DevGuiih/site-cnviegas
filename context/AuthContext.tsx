@@ -219,8 +219,8 @@ export function AuthProvider({
 
       {/* Mandatory Navigation Lock if user is authenticated but hasn't created a password */}
       {needsPasswordSetup && currentUser?.email && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-[#EBE3D4] border-[3px] border-[#D29F96] rounded-[30px] p-6 sm:p-8 shadow-coletivo-card text-[#1A1917]">
             <SetPasswordForm
               email={currentUser.email}
               onSuccess={() => {

@@ -2,33 +2,29 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, UserPlus } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { AdminReaderInvite } from '../../../../components/admin/AdminReaderInvite';
 
 export default function AdminInvitePage() {
   return (
-    <div className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8 bg-white dark:bg-black text-black dark:text-white">
-      
-      {/* Top Breadcrumb & Header */}
-      <div>
+    <div className="flex-1 w-full max-w-[1136px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-6">
+      <div className="space-y-2">
         <Link
           href="/admin/readers"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-red-900 transition-colors mb-2"
+          className="inline-flex items-center gap-2 text-sm font-bold text-[#F2EDE3] hover:text-[#D29F96] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Voltar para Lista de Leitores
+          Voltar para Leitores
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-black text-black dark:text-white flex items-center gap-2">
-          <UserPlus className="w-7 h-7 text-red-900" />
-          Liberação de Acesso de Leitores
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#C8C1B4] leading-tight">
+          Liberação de Leitores
         </h1>
-        <p className="text-xs text-zinc-500">
-          Biblioteca Coletivo Negro Viegas D&apos;Abreu • Gestão de convites, autorizações prévias e controle de acesso
+        <p className="text-sm text-[#F2EDE3]/90">
+          Biblioteca Coletivo Negro Viegas D&apos;Abreu • Convites, autorizações prévias e controle de acesso
         </p>
       </div>
 
       <AdminReaderInvite />
-
     </div>
   );
 }

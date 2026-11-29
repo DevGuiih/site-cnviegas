@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import type { User } from '@supabase/supabase-js';
 import { createClient } from '../../lib/supabase/client';
 import { KeyRound, ArrowLeft, RefreshCw, AlertCircle, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 interface OtpVerificationProps {
   email: string;
-  onSuccess: (user: any) => void;
+  onSuccess: (user: User) => void;
   onBack: () => void;
 }
 
@@ -135,7 +136,7 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
           setError('Sessão não identificada. Tente reenviar o código.');
         }
       }
-    } catch (err) {
+    } catch {
       setError('Erro ao validar o código. Verifique sua conexão e tente novamente.');
     } finally {
       setLoading(false);
@@ -161,7 +162,7 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
         setDigits(['', '', '', '', '', '']);
         inputRefs.current[0]?.focus();
       }
-    } catch (err) {
+    } catch {
       setError('Não foi possível reenviar o código no momento.');
     } finally {
       setResending(false);
@@ -169,23 +170,23 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#1A1917]">
       <div className="text-center space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-red-900/10 text-red-900 mx-auto flex items-center justify-center">
-          <KeyRound className="w-6 h-6 text-red-900" />
+        <div className="w-12 h-12 rounded-2xl bg-[#D29F96]/40 text-[#9B2915] mx-auto flex items-center justify-center">
+          <KeyRound className="w-6 h-6 text-[#9B2915]" />
         </div>
-        <h3 className="text-xl font-black text-black dark:text-white">
+        <h3 className="text-xl font-extrabold text-[#524F4A]">
           Verificação do Código OTP
         </h3>
-        <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+        <p className="text-xs text-[#524F4A] max-w-sm mx-auto">
           Digite o código de 6 dígitos enviado para{' '}
-          <strong className="text-black dark:text-white font-mono">{email}</strong>
+          <strong className="text-[#1A1917] font-mono">{email}</strong>
         </p>
       </div>
 
       {infoMessage && !error && (
-        <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-300 flex items-start gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-[10px] bg-[#F4F0E8] border border-[#ACA69B] text-xs text-[#524F4A] flex items-start gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#9B2915] shrink-0 mt-0.5" />
           <span>{infoMessage}</span>
         </div>
       )}
@@ -193,16 +194,16 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
       {error && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300 flex items-start gap-2"
+          className="p-3.5 rounded-[10px] bg-[#9B2915]/10 border border-[#9B2915] text-xs text-[#9B2915] flex items-start gap-2"
         >
-          <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 text-[#9B2915] shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       {/* 6 Digit Input Boxes */}
       <div className="space-y-2">
-        <label className="block text-center text-xs font-bold text-zinc-700 dark:text-zinc-300">
+        <label className="block text-center text-xs font-bold text-[#524F4A]">
           Código de 6 Dígitos
         </label>
         <div className="flex items-center justify-center gap-2 sm:gap-3">
@@ -223,11 +224,11 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
                 handlePaste(e.clipboardData.getData('text'));
               }}
               disabled={loading}
-              className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-black rounded-xl border transition-all ${
+              className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-black rounded-[10px] border transition-all ${
                 digit
-                  ? 'border-red-900 bg-red-50/50 dark:bg-red-950/30 text-black dark:text-white'
-                  : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-black dark:text-white'
-              } focus:outline-hidden focus:ring-2 focus:ring-red-900 focus:border-red-900 disabled:opacity-50`}
+                  ? 'border-[#9B2915] bg-[#D29F96]/25 text-[#1A1917]'
+                  : 'border-[#ACA69B] bg-white text-[#1A1917]'
+              } focus:outline-none focus:border-[#9B2915] disabled:opacity-50`}
             />
           ))}
         </div>
@@ -238,7 +239,7 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
           type="button"
           onClick={() => submitOtp()}
           disabled={loading || digits.some((d) => !d)}
-          className="w-full py-3 rounded-xl bg-red-900 hover:bg-red-800 text-white text-sm font-bold shadow-md shadow-red-950/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-101"
+          className="w-full py-3 rounded-[10px] bg-[#D29F96] hover:bg-[#C98B81] active:bg-[#BE7467] text-black text-sm font-bold shadow-coletivo-btn transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ShieldCheck className="w-4 h-4" />
           {loading ? 'Verificando Código...' : 'Confirmar e Prosseguir'}
@@ -249,7 +250,7 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
             type="button"
             onClick={onBack}
             disabled={loading}
-            className="text-zinc-500 hover:text-black dark:hover:text-white flex items-center gap-1 font-medium transition-colors"
+            className="text-[#524F4A] hover:text-[#1A1917] flex items-center gap-1 font-medium transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Alterar e-mail
@@ -259,7 +260,7 @@ export function OtpVerification({ email, onSuccess, onBack }: OtpVerificationPro
             type="button"
             onClick={handleResend}
             disabled={resendCooldown > 0 || resending || loading}
-            className="text-red-900 hover:underline font-bold disabled:text-zinc-400 disabled:no-underline flex items-center gap-1 transition-colors"
+            className="text-[#9B2915] hover:underline font-bold disabled:text-[#ACA69B] disabled:no-underline flex items-center gap-1 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3 h-3 ${resending ? 'animate-spin' : ''}`} />
             {resendCooldown > 0 ? `Reenviar código em ${resendCooldown}s` : 'Reenviar código agora'}
