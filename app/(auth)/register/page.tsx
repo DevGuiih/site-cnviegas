@@ -10,7 +10,6 @@ import {
   User,
   Mail,
   Lock,
-  Phone,
   Sparkles,
   LogIn,
 } from 'lucide-react';
@@ -23,7 +22,6 @@ export default function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [phone, setPhone] = useState('');
   const [bio, setBio] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +32,7 @@ export default function RegisterPage() {
 
     setError(null);
     setLoading(true);
-    const result = await register(name, email, password, phone, bio, []);
+    const result = await register(name, email, password, bio, []);
     setLoading(false);
 
     if (!result.ok) {
@@ -43,9 +41,9 @@ export default function RegisterPage() {
     }
 
     addToast(
-      'Bem-vindo(a) ao Coletivo!',
-      `Cadastro realizado com sucesso para ${name}. Seu cartão de leitor está ativo!`,
-      'success'
+      'Cadastro enviado!',
+      `Conta criada para ${name}. Aguarde a liberação da coordenação para atuar como leitor.`,
+      'info'
     );
     router.push('/');
   };
@@ -126,22 +124,6 @@ export default function RegisterPage() {
                   placeholder="Mínimo de 6 caracteres"
                   required
                   minLength={6}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-[10px] border border-[#ACA69B] bg-white text-sm text-[#1A1917] placeholder:text-[#AFAFAF] focus:outline-none focus:border-[#9B2915]"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#524F4A]">
-                Telefone / WhatsApp (Para avisos de devolução)
-              </label>
-              <div className="relative">
-                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#524F4A]" />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="(11) 99999-9999"
                   className="w-full pl-10 pr-4 py-2.5 rounded-[10px] border border-[#ACA69B] bg-white text-sm text-[#1A1917] placeholder:text-[#AFAFAF] focus:outline-none focus:border-[#9B2915]"
                 />
               </div>

@@ -114,7 +114,7 @@ SELECT
   '', '', '', ''
 FROM (VALUES
   ('d0000000-0000-0000-0000-000000000001'::uuid, 'admin@cnviegas.org',   'Coordenação da Biblioteca'),
-  ('d0000000-0000-0000-0000-000000000002'::uuid, 'leitor@cnviegas.org',  'Leitor Comunitário'),
+  ('d0000000-0000-0000-0000-000000000002'::uuid, 'leitor@cnviegas.org',  'Leitor'),
   ('d0000000-0000-0000-0000-000000000003'::uuid, 'beatriz@cnviegas.org', 'Beatriz Nascimento'),
   ('d0000000-0000-0000-0000-000000000004'::uuid, 'lucas@cnviegas.org',   'Lucas Andrade')
 ) AS u(id, email, name)
@@ -124,7 +124,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.profiles (id, name, email, role)
 VALUES
   ('d0000000-0000-0000-0000-000000000001'::uuid, 'Coordenação da Biblioteca', 'admin@cnviegas.org', 'admin'),
-  ('d0000000-0000-0000-0000-000000000002'::uuid, 'Leitor Comunitário', 'leitor@cnviegas.org', 'reader'),
+  ('d0000000-0000-0000-0000-000000000002'::uuid, 'Leitor', 'leitor@cnviegas.org', 'reader'),
   ('d0000000-0000-0000-0000-000000000003'::uuid, 'Beatriz Nascimento', 'beatriz@cnviegas.org', 'reader'),
   ('d0000000-0000-0000-0000-000000000004'::uuid, 'Lucas Andrade', 'lucas@cnviegas.org', 'reader')
 ON CONFLICT (id) DO UPDATE SET
@@ -220,7 +220,7 @@ WHERE NOT EXISTS (
 -- 4. EXEMPLOS DE EMPRÉSTIMOS INICIAIS (Tabela public.loans)
 -- ------------------------------------------------------------------------------
 
--- Empréstimo 1: "Peles Negras, Máscaras Brancas" para Leitor Comunitário
+-- Empréstimo 1: "Peles Negras, Máscaras Brancas" para Leitor
 INSERT INTO public.loans (book_id, user_id, notes, borrowed_at, due_date)
 SELECT 
   b.id,

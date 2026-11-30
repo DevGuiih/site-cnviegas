@@ -132,7 +132,7 @@ export function mapDbLoanToLoan(
     bookAuthor: book?.author || row.book_author || row.bookAuthor || 'Autor',
     bookCoverColor: book?.coverColor || row.book_cover_color || 'bg-red-600',
     userId: String(row.user_id || row.userId || user?.id || ''),
-    userName: user?.name || row.user_name || row.userName || 'Leitor Comunitário',
+    userName: user?.name || row.user_name || row.userName || 'Leitor',
     userEmail: user?.email || row.user_email || row.userEmail || 'leitor@cnviegas.org',
     borrowedDate,
     dueDate,

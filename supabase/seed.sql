@@ -26,7 +26,7 @@ select
   '', '', '', ''
 from (values
   ('d0000000-0000-0000-0000-000000000001'::uuid, 'admin@cnviegas.org',   'Coordenação da Biblioteca'),
-  ('d0000000-0000-0000-0000-000000000002'::uuid, 'leitor@cnviegas.org',  'Leitor Comunitário'),
+  ('d0000000-0000-0000-0000-000000000002'::uuid, 'leitor@cnviegas.org',  'Leitor'),
   ('d0000000-0000-0000-0000-000000000003'::uuid, 'beatriz@cnviegas.org', 'Beatriz Nascimento'),
   ('d0000000-0000-0000-0000-000000000004'::uuid, 'lucas@cnviegas.org',   'Lucas Andrade')
 ) as u(id, email, name);

@@ -99,7 +99,7 @@ return (
                 >
                   <div className="pb-1">
                     <p className="text-2xl sm:text-[30px] font-normal text-black leading-tight truncate">
-                      {role === 'admin' ? 'Admin' : `“${currentUser.name}”`}
+                      {role === 'admin' ? 'Admin' : currentUser.name}
                     </p>
                     {role === 'admin' && (
                       <p className="text-xs text-[#524F4A] font-medium truncate mt-0.5">

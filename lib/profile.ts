@@ -6,8 +6,8 @@ export interface ProfileRow {
   name?: string | null;
   email?: string | null;
   role?: Exclude<UserRole, 'visitor'> | string | null;
+  is_approved?: boolean | null;
   avatar?: string | null;
-  phone?: string | null;
   bio?: string | null;
   interests?: string[] | null;
   joined_at?: string | null;
@@ -15,17 +15,21 @@ export interface ProfileRow {
   max_loans_allowed?: number | null;
 }
 
+export const ADMIN_EMAIL = 'cnviegas@unicamp.br';
+
 export function profileToUser(row: ProfileRow): User {
-  const role = (row.role === 'admin' ? 'admin' : 'reader') as Exclude<UserRole, 'visitor'>;
+  const isOfficialAdmin =
+    row.role === 'admin' && row.email?.trim().toLowerCase() === ADMIN_EMAIL;
+  const role = (isOfficialAdmin ? 'admin' : 'reader') as Exclude<UserRole, 'visitor'>;
   const joinedDate = row.joined_at || row.created_at || new Date().toISOString();
 
   return {
     id: row.id,
-    name: row.name || 'Leitor Comunitário',
+    name: row.name || 'Leitor',
     email: row.email || '',
     role,
+    isApproved: isOfficialAdmin ? true : (row.is_approved ?? false),
     avatar: row.avatar ?? (role === 'admin' ? '🛡️' : '📚'),
-    phone: row.phone ?? undefined,
     bio: row.bio ?? undefined,
     interests: row.interests ?? [],
     joinedAt: joinedDate.slice(0, 10),
