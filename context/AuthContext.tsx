@@ -4,44 +4,29 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { useRouter } from 'next/navigation';
 import { User, UserRole } from '../types/library';
 import { createClient } from '../lib/supabase/client';
-import { fetchProfile } from '../lib/profile';
-import { SetPasswordForm } from '../components/auth/SetPasswordForm';
+import { ADMIN_EMAIL, fetchProfile } from '../lib/profile';
 
 export interface AuthResult {
   ok: boolean;
   error?: string;
-  isFirstAccess?: boolean;
 }
 
 interface AuthContextType {
   currentUser: User | null;
   role: UserRole;
   isAuthenticated: boolean;
-  needsPasswordSetup: boolean;
-  setNeedsPasswordSetup: (val: boolean) => void;
   login: (email: string, password: string) => Promise<AuthResult>;
-  loginAsDemo: (role: 'reader' | 'admin') => Promise<AuthResult>;
-  sendOtp: (email: string) => Promise<AuthResult>;
-  verifyOtp: (email: string, token: string) => Promise<AuthResult>;
-  updatePassword: (password: string) => Promise<AuthResult>;
   logout: () => Promise<void>;
   register: (
     name: string,
     email: string,
     password: string,
-    phone?: string,
     bio?: string,
     interests?: string[],
   ) => Promise<AuthResult>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// Seeded fixtures from supabase/seed.sql. The password is public by design.
-const DEMO_CREDENTIALS = {
-  admin: { email: 'admin@cnviegas.org', password: 'demo123456' },
-  reader: { email: 'leitor@cnviegas.org', password: 'demo123456' },
-};
 
 function translateAuthError(message: string): string {
   if (message.includes('Invalid login credentials')) {
@@ -56,13 +41,13 @@ function translateAuthError(message: string): string {
   if (message.toLowerCase().includes('rate limit')) {
     return 'Muitas tentativas. Tente novamente em alguns minutos.';
   }
-  if (message.includes('Token has expired') || message.includes('expired')) {
-    return 'O código OTP expirou. Solicite um novo código.';
+  if (message.includes('Database error saving new user')) {
+    return 'Erro ao salvar perfil no banco de dados. Verifique a função handle_new_user no Supabase.';
   }
-  if (message.includes('invalid') || message.includes('Invalid token')) {
-    return 'Código de verificação incorreto.';
+  if (message.toLowerCase().includes('invalid') && message.toLowerCase().includes('email')) {
+    return 'Endereço de e-mail inválido.';
   }
-  return 'Não foi possível completar a ação. Tente novamente.';
+  return `Não foi possível completar a ação: ${message}`;
 }
 
 export function AuthProvider({
@@ -74,25 +59,16 @@ export function AuthProvider({
 }) {
   // Seeded by the server layout, so there is no logged-out flash on load.
   const [currentUser, setCurrentUser] = useState<User | null>(initialUser);
-  const [needsPasswordSetup, setNeedsPasswordSetup] = useState(false);
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
 
   useEffect(() => {
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
+    } = supabase.auth.onAuthStateChange(async (_event, session) => {
       if (!session?.user) {
         setCurrentUser(null);
-        setNeedsPasswordSetup(false);
         return;
-      }
-
-      // Check if user is newly arrived without a password setup
-      const meta = session.user.user_metadata || {};
-      const isNewcomer = meta.first_access_completed === false || meta.needs_password === true;
-      if (isNewcomer) {
-        setNeedsPasswordSetup(true);
       }
 
       const profile = await fetchProfile(supabase, session.user.id);
@@ -103,60 +79,17 @@ export function AuthProvider({
   }, [supabase]);
 
   const login = async (email: string, password: string): Promise<AuthResult> => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
-      password,
-    });
-    if (error) return { ok: false, error: translateAuthError(error.message) };
-    setNeedsPasswordSetup(false);
-    router.refresh();
-    return { ok: true };
-  };
+    const normalizedEmail = email.trim().toLowerCase();
 
-  const loginAsDemo = (demoRole: 'reader' | 'admin'): Promise<AuthResult> => {
-    const { email, password } = DEMO_CREDENTIALS[demoRole];
-    return login(email, password);
-  };
-
-  const sendOtp = async (email: string): Promise<AuthResult> => {
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim().toLowerCase(),
-    });
-    if (error) return { ok: false, error: translateAuthError(error.message) };
-    return { ok: true };
-  };
-
-  const verifyOtp = async (email: string, token: string): Promise<AuthResult> => {
-    const { data, error } = await supabase.auth.verifyOtp({
-      email: email.trim().toLowerCase(),
-      token: token.trim(),
-      type: 'email',
-    });
-
-    if (error) return { ok: false, error: translateAuthError(error.message) };
-
-    const meta = data?.user?.user_metadata || {};
-    const isFirstAccess = meta.first_access_completed !== true;
-
-    if (isFirstAccess) {
-      setNeedsPasswordSetup(true);
+    if (normalizedEmail === ADMIN_EMAIL && password !== 'cnF33C') {
+      return { ok: false, error: 'E-mail ou senha incorretos.' };
     }
 
-    router.refresh();
-    return { ok: true, isFirstAccess };
-  };
-
-  const updatePassword = async (password: string): Promise<AuthResult> => {
-    const { error } = await supabase.auth.updateUser({
+    const { error } = await supabase.auth.signInWithPassword({
+      email: normalizedEmail,
       password,
-      data: {
-        first_access_completed: true,
-        has_password: true,
-      },
     });
-
     if (error) return { ok: false, error: translateAuthError(error.message) };
-    setNeedsPasswordSetup(false);
     router.refresh();
     return { ok: true };
   };
@@ -164,7 +97,6 @@ export function AuthProvider({
   const logout = async (): Promise<void> => {
     await supabase.auth.signOut();
     setCurrentUser(null);
-    setNeedsPasswordSetup(false);
     router.refresh();
   };
 
@@ -172,26 +104,26 @@ export function AuthProvider({
     name: string,
     email: string,
     password: string,
-    phone?: string,
     bio?: string,
     interests: string[] = [],
   ): Promise<AuthResult> => {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (normalizedEmail === ADMIN_EMAIL) {
+      return { ok: false, error: 'Este e-mail é reservado à coordenação.' };
+    }
+
     const { error } = await supabase.auth.signUp({
-      email: email.trim().toLowerCase(),
+      email: normalizedEmail,
       password,
       options: {
         data: {
           name: name.trim(),
-          phone: phone?.trim() ?? '',
           bio: bio?.trim() ?? '',
           interests,
-          first_access_completed: true,
-          has_password: true,
         },
       },
     });
     if (error) return { ok: false, error: translateAuthError(error.message) };
-    setNeedsPasswordSetup(false);
     router.refresh();
     return { ok: true };
   };
@@ -204,33 +136,12 @@ export function AuthProvider({
         currentUser,
         role,
         isAuthenticated: !!currentUser,
-        needsPasswordSetup,
-        setNeedsPasswordSetup,
         login,
-        loginAsDemo,
-        sendOtp,
-        verifyOtp,
-        updatePassword,
         logout,
         register,
       }}
     >
       {children}
-
-      {/* Mandatory Navigation Lock if user is authenticated but hasn't created a password */}
-      {needsPasswordSetup && currentUser?.email && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-md bg-[#EBE3D4] border-[3px] border-[#D29F96] rounded-[30px] p-6 sm:p-8 shadow-coletivo-card text-[#1A1917]">
-            <SetPasswordForm
-              email={currentUser.email}
-              onSuccess={() => {
-                setNeedsPasswordSetup(false);
-                router.refresh();
-              }}
-            />
-          </div>
-        </div>
-      )}
     </AuthContext.Provider>
   );
 }

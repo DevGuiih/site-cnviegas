@@ -2,9 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useLibrary } from '../../../../context/LibraryContext';
-import { LoanModal } from '../../../../components/LoanModal';
-import { Book } from '../../../../types/library';
-import { Plus, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 function formatDateBr(dateStr?: string) {
   if (!dateStr) return '—';
@@ -16,10 +14,9 @@ function formatDateBr(dateStr?: string) {
 }
 
 export default function AdminHistoricoPage() {
-  const { loans, books, returnBook } = useLibrary();
+  const { loans, returnBook } = useLibrary();
 
   const [search, setSearch] = useState('');
-  const [loanBook, setLoanBook] = useState<Book | null>(null);
 
   const filteredLoans = useMemo(() => {
     if (!search.trim()) return loans;
@@ -33,28 +30,8 @@ export default function AdminHistoricoPage() {
     );
   }, [loans, search]);
 
-  const firstAvailableBook =
-    books.find((b) => b.availableCopies > 0) || books[0] || null;
-
   return (
     <div className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-6">
-      {/* Top-right Action Pill matching Figma "Tela do Admin - Empréstimos" */}
-      <div className="max-w-[1136px] mx-auto flex justify-end">
-        <button
-          type="button"
-          onClick={() => {
-            if (firstAvailableBook) setLoanBook(firstAvailableBook);
-          }}
-          disabled={!firstAvailableBook}
-          className="px-7 py-2.5 rounded-[50px] bg-[#EBE3D4] border-[3px] border-[#D29F96] shadow-coletivo-card inline-flex items-center gap-3 text-[#9B2915] hover:bg-[#F4F0E8] transition-colors cursor-pointer disabled:opacity-50"
-        >
-          <Plus className="w-8 h-8 sm:w-10 sm:h-10 stroke-[3.5]" />
-          <span className="text-2xl sm:text-[40px] font-extrabold leading-none">
-            Empréstimos
-          </span>
-        </button>
-      </div>
-
       {/* Main Cream Panel */}
       <div className="max-w-[1136px] mx-auto bg-[#EBE3D4] rounded-[32px] sm:rounded-[50px] p-5 sm:p-10 lg:px-[69px] lg:py-10 shadow-coletivo-card space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -183,12 +160,6 @@ export default function AdminHistoricoPage() {
           </div>
         </div>
       </div>
-
-      <LoanModal
-        book={loanBook}
-        isOpen={!!loanBook}
-        onClose={() => setLoanBook(null)}
-      />
     </div>
   );
 }

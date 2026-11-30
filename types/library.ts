@@ -5,9 +5,9 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
+  isApproved?: boolean;
   avatar?: string;
   joinedAt: string;
-  phone?: string;
   bio?: string;
   interests?: string[];
   activeLoansCount?: number;

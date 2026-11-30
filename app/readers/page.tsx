@@ -169,6 +169,13 @@ function ReaderDashboardContent() {
           </div>
         </div>
 
+        {/* Pending Approval Banner */}
+        {currentUser.role === 'reader' && currentUser.isApproved === false && (
+          <div className="p-4 rounded-[18px] bg-[#F3E1BD] border-2 border-[#7A4B00]/30 text-[#7A4B00] text-sm font-semibold">
+            Seu cadastro está aguardando liberação da coordenação para atuar como leitor e solicitar empréstimos.
+          </div>
+        )}
+
         {/* Striped Table matching Figma */}
         <div className="rounded-[25px] border-2 border-[#3B3935] bg-[#ACA69B] overflow-hidden">
           <div className="overflow-x-auto">

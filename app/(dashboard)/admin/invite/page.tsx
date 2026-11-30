@@ -20,7 +20,7 @@ export default function AdminInvitePage() {
           Liberação de Leitores
         </h1>
         <p className="text-sm text-[#F2EDE3]/90">
-          Biblioteca Coletivo Negro Viegas D&apos;Abreu • Convites, autorizações prévias e controle de acesso
+          Biblioteca Coletivo Negro Viegas D&apos;Abreu • Aprovação de cadastros e liberação de leitores
         </p>
       </div>
 
