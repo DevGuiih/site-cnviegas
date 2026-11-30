@@ -158,7 +158,7 @@ grant execute on function public.complete_user_first_access(text) to authenticat
 insert into public.allowed_users (email, name, role, status, has_password)
 values
   ('admin@cnviegas.org', 'Coordenação da Biblioteca', 'admin', 'active', true),
-  ('leitor@cnviegas.org', 'Leitor Comunitário', 'reader', 'active', true),
+  ('leitor@cnviegas.org', 'Leitor', 'reader', 'active', true),
   ('beatriz@cnviegas.org', 'Beatriz Nascimento', 'reader', 'active', true),
   ('lucas@cnviegas.org', 'Lucas Andrade', 'reader', 'active', true)
 on conflict (email) do nothing;

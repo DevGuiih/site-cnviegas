@@ -17,9 +17,12 @@ export function LoanModal({ book, isOpen, onClose }: LoanModalProps) {
   const { users, borrowBook } = useLibrary();
 
   const readerUsers = useMemo(
-    () => users.filter((u) => u.role === 'reader'),
+    () => users.filter((u) => u.role === 'reader' && u.isApproved !== false),
     [users]
   );
+
+  const isPendingApproval =
+    role === 'reader' && currentUser?.isApproved === false;
 
   const [selectedUserId, setSelectedUserId] = useState<string>(
     role === 'reader' && currentUser
@@ -45,7 +48,7 @@ export function LoanModal({ book, isOpen, onClose }: LoanModalProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isAvailable || !effectiveUserId || submitting) return;
+    if (!isAvailable || !effectiveUserId || submitting || isPendingApproval) return;
 
     setSubmitting(true);
     const res = await borrowBook(book.id, effectiveUserId, loanDays);
@@ -133,6 +136,12 @@ export function LoanModal({ book, isOpen, onClose }: LoanModalProps) {
             </div>
           )}
 
+          {isPendingApproval && (
+            <p className="text-sm font-semibold text-[#9B2915]">
+              Seu cadastro está aguardando liberação da coordenação para solicitar empréstimos.
+            </p>
+          )}
+
           {!isAvailable && (
             <p className="text-sm font-semibold text-[#9B2915]">
               Todos os exemplares deste livro estão emprestados no momento.
@@ -142,7 +151,7 @@ export function LoanModal({ book, isOpen, onClose }: LoanModalProps) {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
             <button
               type="submit"
-              disabled={!isAvailable || submitting || !effectiveUserId}
+              disabled={!isAvailable || submitting || !effectiveUserId || isPendingApproval}
               className="px-10 sm:px-14 py-2.5 rounded-[10px] bg-[#D29F96] hover:bg-[#C98B81] active:bg-[#BE7467] text-black text-xl sm:text-2xl font-normal shadow-coletivo-btn transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting ? 'Emprestando...' : 'Emprestar'}

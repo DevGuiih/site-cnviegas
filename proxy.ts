@@ -52,13 +52,14 @@ export async function proxy(request: NextRequest) {
   }
 
   if (user && path.startsWith('/admin')) {
+    const isOfficialAdminEmail = user.email?.trim().toLowerCase() === 'cnviegas@unicamp.br'
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)
       .single()
 
-    if (profile?.role !== 'admin') {
+    if (!isOfficialAdminEmail || profile?.role !== 'admin') {
       return redirectTo('/')
     }
   }

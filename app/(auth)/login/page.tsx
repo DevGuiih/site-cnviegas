@@ -5,19 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import { useLibrary } from '../../../context/LibraryContext';
-import {
-  LogIn,
-  UserCheck,
-  Shield,
-  Eye,
-  Lock,
-  Mail,
-  Sparkles,
-} from 'lucide-react';
+import { LogIn, Eye, Lock, Mail } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login, loginAsDemo } = useAuth();
+  const { login } = useAuth();
   const { addToast } = useLibrary();
 
   const [email, setEmail] = useState('');
@@ -41,23 +33,6 @@ export default function LoginPage() {
     router.push('/');
   };
 
-  const handleDemoLogin = async (demoRole: 'reader' | 'admin') => {
-    setError(null);
-    setLoading(true);
-    const result = await loginAsDemo(demoRole);
-    setLoading(false);
-    if (!result.ok) {
-      setError(result.error ?? 'Não foi possível entrar com a conta demo.');
-      return;
-    }
-    if (demoRole === 'admin') {
-      addToast('Modo Admin', 'Conectado como Coordenação da Biblioteca.');
-    } else {
-      addToast('Modo Leitor', 'Conectado como Leitor Comunitário.');
-    }
-    router.push('/');
-  };
-
   return (
     <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-md space-y-6">
@@ -69,56 +44,6 @@ export default function LoginPage() {
           <p className="text-sm text-[#F2EDE3]/90">
             Coletivo Negro Viegas D&apos;Abreu • Gestão e Empréstimos
           </p>
-        </div>
-
-        {/* 1-Click Demo Access */}
-        <div className="p-5 rounded-[30px] bg-[#EBE3D4] border-[3px] border-[#D29F96] shadow-coletivo-card space-y-3 text-[#1A1917]">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#9B2915] uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#9B2915]" />
-            Acesso Rápido de Demonstração
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('reader')}
-              disabled={loading}
-              className="p-3 rounded-[14px] bg-[#F4F0E8] border-2 border-[#D29F96] hover:bg-[#D29F96]/40 transition-all text-left flex flex-col justify-between gap-2 cursor-pointer disabled:opacity-60"
-            >
-              <div className="flex items-center justify-between">
-                <span className="p-1.5 rounded-lg bg-[#9B2915] text-[#EBE3D4]">
-                  <UserCheck className="w-4 h-4" />
-                </span>
-                <span className="text-[10px] font-bold text-[#9B2915] bg-[#D29F96]/40 px-2 py-0.5 rounded">
-                  Leitor
-                </span>
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#1A1917]">Leitor Comunitário</p>
-                <p className="text-[11px] text-[#524F4A]">Membro Comum</p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('admin')}
-              disabled={loading}
-              className="p-3 rounded-[14px] bg-[#F4F0E8] border-2 border-[#D29F96] hover:bg-[#D29F96]/40 transition-all text-left flex flex-col justify-between gap-2 cursor-pointer disabled:opacity-60"
-            >
-              <div className="flex items-center justify-between">
-                <span className="p-1.5 rounded-lg bg-[#3B3935] text-[#EBE3D4]">
-                  <Shield className="w-4 h-4" />
-                </span>
-                <span className="text-[10px] font-bold text-[#1A1917] bg-[#C8C1B4] px-2 py-0.5 rounded">
-                  Admin
-                </span>
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#1A1917]">Coordenação</p>
-                <p className="text-[11px] text-[#524F4A]">Gestor do Coletivo</p>
-              </div>
-            </button>
-          </div>
         </div>
 
         {/* Credentials Form */}
@@ -164,6 +89,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
+                  required
                   className="w-full pl-10 pr-4 py-2.5 rounded-[10px] border border-[#ACA69B] bg-white text-sm text-[#1A1917] placeholder:text-[#AFAFAF] focus:outline-none focus:border-[#9B2915]"
                 />
               </div>

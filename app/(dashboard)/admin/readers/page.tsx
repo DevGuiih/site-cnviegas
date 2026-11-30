@@ -24,8 +24,7 @@ export default function AdminReadersPage() {
     return users.filter(
       (u) =>
         u.name.toLowerCase().includes(q) ||
-        u.email.toLowerCase().includes(q) ||
-        (u.phone && u.phone.includes(q))
+        u.email.toLowerCase().includes(q)
     );
   }, [users, search]);
 
@@ -127,7 +126,6 @@ export default function AdminReadersPage() {
                           </span>
                           <span className="text-xs text-[#3B3935]">
                             {user.role === 'admin' ? 'Admin' : 'Leitor'}
-                            {user.phone ? ` • ${user.phone}` : ''}
                           </span>
                         </td>
                         <td className="py-3 px-3 border-r-2 border-black text-center">
